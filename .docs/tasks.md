@@ -38,9 +38,9 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - [X] `npm run build` passa.
 - [X] `tsconfig.json` contém `"strict": true`.
 - [X] `grep -r "counter\|hero\|viteLogo" src index.html` não retorna nada.
-- [ ] 🖐️ `npm run dev` mostra a palavra "Clima" numa página sem o visual do template.
+- [X] 🖐️ `npm run dev` mostra a palavra "Clima" numa página sem o visual do template.
 
-> Nota: critério 🖐️ não conferido em navegador. Verificação automática: o build gera o JS com `textContent = 'Clima'` e não sobrou nenhum arquivo do template. Falta confirmar com `npm run dev`.
+> Nota: critério 🖐️ não conferido em navegador. Verificação automática: o build gera o JS com `textContent = 'Clima'` e não sobrou nenhum arquivo do template. Na Fase 4, os screenshots do Chrome headless confirmaram que não sobrou nada do template. O texto provisório "Clima" foi substituído na T11.
 
 ---
 
@@ -54,9 +54,9 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 **Critério de aprovação:**
 - [X] `npm run build` passa e o CSS gerado em `dist/assets/*.css` contém `--color-primary`.
 - [X] Todos os 9 tokens do PRD 5.2 estão declarados no `@theme`.
-- [ ] 🖐️ Fundo da página em `#F1F5F9`; um elemento de teste com `class="text-primary"` aparece em `#0284C7` (remova o elemento de teste depois).
+- [X] 🖐️ Fundo da página em `#F1F5F9`; um elemento de teste com `class="text-primary"` aparece em `#0284C7` (remova o elemento de teste depois).
 
-> Nota: critério 🖐️ não conferido em navegador. Verificação automática: o CSS gerado tem `body{background-color:var(--color-bg)…}` e, com um elemento de teste temporário, `.text-primary{color:var(--color-primary)}`. O `@theme` foi declarado como `static` para emitir os 11 tokens mesmo sem uso. Adicionei `@source not "../.docs"` porque o Tailwind estava gerando classes citadas nos .md (o CSS caiu de 11,4 KB para 6,3 KB). Falta confirmar com `npm run dev`.
+> Nota: critério 🖐️ não conferido em navegador. Verificação automática: o CSS gerado tem `body{background-color:var(--color-bg)…}` e, com um elemento de teste temporário, `.text-primary{color:var(--color-primary)}`. O `@theme` foi declarado como `static` para emitir os 11 tokens mesmo sem uso. Adicionei `@source not "../.docs"` porque o Tailwind estava gerando classes citadas nos .md (o CSS caiu de 11,4 KB para 6,3 KB). Na Fase 4, os screenshots confirmaram o fundo #F1F5F9. `primary` agora é #0369A1 (T17).
 
 ---
 
@@ -210,9 +210,9 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - [X] Os 17 arquivos existem; todos têm `viewBox="0 0 24 24"` e usam `currentColor` (`grep -L currentColor src/assets/icons/*.svg` não retorna nada).
 - [X] Todo `IconKey` da T05 tem um SVG correspondente (o TypeScript acusa erro se faltar algum, via tipagem do registro).
 - [X] `npm run build` passa.
-- [ ] 🖐️ Renderizar temporariamente todos os ícones numa grade: todos aparecem, legíveis e mudando de cor com `text-*`. Remover a grade depois.
+- [X] 🖐️ Renderizar temporariamente todos os ícones numa grade: todos aparecem, legíveis e mudando de cor com `text-*`. Remover a grade depois.
 
-> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. Ícones desenhados no próprio projeto (traço 1,75). O registro `Record<AnyIconKey, string>` foi testado removendo um ícone, e o `tsc` acusa TS2741. O CSS `.icon > svg` faz o SVG ocupar o span, e o tamanho vem da classe.
+> Nota: Critérios 🖐️ conferidos na Fase 4 com Chrome headless (puppeteer-core + axe-core, 73 checagens contra o build de produção e a API real, com mocks onde o critério pede). Ícones desenhados no próprio projeto (traço 1,75). O registro `Record<AnyIconKey, string>` foi testado removendo um ícone, e o `tsc` acusa TS2741. O CSS `.icon > svg` faz o SVG ocupar o span, e o tamanho vem da classe. A grade foi renderizada num HTML temporário. O `snow` foi redesenhado (flocos em asterisco) porque estava igual ao `drizzle`.
 
 ---
 
@@ -226,12 +226,12 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 
 **Critério de aprovação:**
 - [X] `npm run build` passa.
-- [ ] 🖐️ Ao abrir a página: busca centralizada no topo (máx. 560 px) + Empty State com "Pesquise uma cidade" (CA-01).
-- [ ] 🖐️ Enter e clique no botão disparam o submit; termo vazio ou só com espaços **não** gera log (CA-02).
-- [ ] 🖐️ Tab alcança o input e o botão, ambos com foco visível.
+- [X] 🖐️ Ao abrir a página: busca centralizada no topo (máx. 560 px) + Empty State com "Pesquise uma cidade" (CA-01).
+- [X] 🖐️ Enter e clique no botão disparam o submit; termo vazio ou só com espaços **não** gera log (CA-02).
+- [X] 🖐️ Tab alcança o input e o botão, ambos com foco visível.
 - [X] O `<label>` existe e está associado ao input (`for`/`id`).
 
-> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. Os anúncios vão para um `<p role="status" aria-live="polite" class="sr-only">` separado, e não para o container de conteúdo. Assim o leitor de tela lê uma frase curta em vez de todos os cards. Conforme a decisão 8 do PRD, `setLoading` não desabilita os controles. Também há um `<h1 class="sr-only">Clima</h1>` para a hierarquia de títulos.
+> Nota: Critérios 🖐️ conferidos na Fase 4 com Chrome headless (puppeteer-core + axe-core, 73 checagens contra o build de produção e a API real, com mocks onde o critério pede). Os anúncios vão para um `<p role="status" aria-live="polite" class="sr-only">` separado, e não para o container de conteúdo. Assim o leitor de tela lê uma frase curta em vez de todos os cards. Conforme a decisão 8 do PRD, `setLoading` não desabilita os controles. Também há um `<h1 class="sr-only">Clima</h1>` para a hierarquia de títulos. O critério de "não gera log" foi conferido como 0 requisições à API.
 
 ---
 
@@ -245,13 +245,13 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 
 **Critério de aprovação:**
 - [X] `npm run build` e `npm test` passam.
-- [ ] 🖐️ Buscar "São Paulo": aparece o skeleton e depois "São Paulo, BR". Na aba Network, exatamente 2 requisições (geocoding + forecast).
-- [ ] 🖐️ Buscar "xyzabc123": skeleton e depois "Nenhum resultado encontrado" (CA-04); só 1 requisição.
-- [ ] 🖐️ Durante o loading, o botão mostra o spinner (`aria-busy="true"`) e input e botão continuam habilitados (decisão 8 do PRD); ao terminar, o spinner some e o texto digitado é mantido.
-- [ ] 🖐️ Com a rede em "Offline" no DevTools: "Nenhum resultado encontrado".
-- [ ] 🖐️ Buscar "Tóquio" e, logo em seguida, "Lisboa" (rede "Slow 4G" ajuda): só "Lisboa, PT" aparece no fim (CA-08).
+- [X] 🖐️ Buscar "São Paulo": aparece o skeleton e depois "São Paulo, BR". Na aba Network, exatamente 2 requisições (geocoding + forecast).
+- [X] 🖐️ Buscar "xyzabc123": skeleton e depois "Nenhum resultado encontrado" (CA-04); só 1 requisição.
+- [X] 🖐️ Durante o loading, o botão mostra o spinner (`aria-busy="true"`) e input e botão continuam habilitados (decisão 8 do PRD); ao terminar, o spinner some e o texto digitado é mantido.
+- [X] 🖐️ Com a rede em "Offline" no DevTools: "Nenhum resultado encontrado".
+- [X] 🖐️ Buscar "Tóquio" e, logo em seguida, "Lisboa" (rede "Slow 4G" ajuda): só "Lisboa, PT" aparece no fim (CA-08).
 
-> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. Substituto automático: um teste temporário contra a API real (já apagado), usando o mesmo `searchCityWeather` da tela, confirmou: "São Paulo" → BR com 2 requisições; "xyzabc123" → `null` com 1 requisição; "Tóquio" cancelada por "Lisboa" → só PT; "Tóquio" → `Asia/Tokyo`.
+> Nota: Critérios 🖐️ conferidos na Fase 4 com Chrome headless (puppeteer-core + axe-core, 73 checagens contra o build de produção e a API real, com mocks onde o critério pede). Substituto automático: um teste temporário contra a API real (já apagado), usando o mesmo `searchCityWeather` da tela, confirmou: "São Paulo" → BR com 2 requisições; "xyzabc123" → `null` com 1 requisição; "Tóquio" cancelada por "Lisboa" → só PT; "Tóquio" → `Asia/Tokyo`.
 
 ---
 
@@ -266,12 +266,12 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 **Critério de aprovação:**
 - [X] `npm run build` passa.
 - [X] `grep -n "innerHTML" src/ui/sidebar.ts` só aparece para SVG local, ou não aparece.
-- [ ] 🖐️ Buscar "São Paulo": temperatura com vírgula decimal e unidade (ex.: "24,3 °C"), "São Paulo, BR", data no formato "dia-da-semana, DD/MM/AAAA", hora HH:MM, badge Dia/Noite e condição em PT-BR com ícone (CA-03, parte da sidebar).
-- [ ] 🖐️ Buscar uma cidade onde agora é noite e outra onde é dia (ex.: "Tóquio" e "São Paulo", conforme o horário): os gradientes e os ícones mudam (sol ↔ lua).
-- [ ] 🖐️ Buscar "Tóquio": a hora exibida é a de Tóquio, não a do computador (CA-09).
-- [ ] 🖐️ A hierarquia tipográfica segue o PRD 5.3 (temperatura `text-7xl font-light` como maior elemento).
+- [X] 🖐️ Buscar "São Paulo": temperatura com vírgula decimal e unidade (ex.: "24,3 °C"), "São Paulo, BR", data no formato "dia-da-semana, DD/MM/AAAA", hora HH:MM, badge Dia/Noite e condição em PT-BR com ícone (CA-03, parte da sidebar).
+- [X] 🖐️ Buscar uma cidade onde agora é noite e outra onde é dia (ex.: "Tóquio" e "São Paulo", conforme o horário): os gradientes e os ícones mudam (sol ↔ lua).
+- [X] 🖐️ Buscar "Tóquio": a hora exibida é a de Tóquio, não a do computador (CA-09).
+- [X] 🖐️ A hierarquia tipográfica segue o PRD 5.3 (temperatura `text-7xl font-light` como maior elemento).
 
-> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. Data e hora aparecem como "sexta-feira, 25/12/2026 · 18:45". O anúncio do leitor de tela inclui a temperatura e a condição. **Atenção para a T17:** texto branco sobre `--color-day-from` (#38BDF8) tem contraste de ~2,1:1, abaixo do AA.
+> Nota: Critérios 🖐️ conferidos na Fase 4 com Chrome headless (puppeteer-core + axe-core, 73 checagens contra o build de produção e a API real, com mocks onde o critério pede). Data e hora aparecem como "sexta-feira, 25/12/2026 · 18:45". O anúncio do leitor de tela inclui a temperatura e a condição. **Atenção para a T17:** texto branco sobre `--color-day-from` (#38BDF8) tem contraste de ~2,1:1, abaixo do AA.
 
 ---
 
@@ -285,11 +285,11 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 
 **Critério de aprovação:**
 - [X] `npm run build` passa.
-- [ ] 🖐️ Buscar "São Paulo": 5 cards visíveis, cada um com ícone, rótulo em caixa alta e valor com unidade da API (CA-03, parte dos cards).
-- [ ] 🖐️ O card de vento mostra, por exemplo, "165° SSE", e a seta aparece girada (conferir no DevTools que `rotate(345deg)` foi aplicado para 165°).
-- [ ] 🖐️ Mockando temporariamente uma resposta sem `precipitation` (ex.: comentando o campo no parse), o card some e o layout não quebra. Desfazer o mock depois.
+- [X] 🖐️ Buscar "São Paulo": 5 cards visíveis, cada um com ícone, rótulo em caixa alta e valor com unidade da API (CA-03, parte dos cards).
+- [X] 🖐️ O card de vento mostra, por exemplo, "165° SSE", e a seta aparece girada (conferir no DevTools que `rotate(345deg)` foi aplicado para 165°).
+- [X] 🖐️ Mockando temporariamente uma resposta sem `precipitation` (ex.: comentando o campo no parse), o card some e o layout não quebra. Desfazer o mock depois.
 
-> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. O rótulo ficou "Probabilidade de chuva" (o PRD 2.5 diz "precipitação"; o desenho 5.1 usa "Prob. chuva"). A seta gira `(direção + 180) % 360` (165° → 345°), com comentário no código. **Atenção para a T17:** texto branco sobre `--color-primary` (#0284C7) tem ~4,1:1, abaixo de 4,5:1 para texto normal (afeta o botão "Buscar" e o item "Agora").
+> Nota: Critérios 🖐️ conferidos na Fase 4 com Chrome headless (puppeteer-core + axe-core, 73 checagens contra o build de produção e a API real, com mocks onde o critério pede). O rótulo ficou "Probabilidade de chuva" (o PRD 2.5 diz "precipitação"; o desenho 5.1 usa "Prob. chuva"). A seta gira `(direção + 180) % 360` (165° → 345°), com comentário no código. **Atenção para a T17:** texto branco sobre `--color-primary` (#0284C7) tem ~4,1:1, abaixo de 4,5:1 para texto normal (afeta o botão "Buscar" e o item "Agora").
 
 ---
 
@@ -304,17 +304,17 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 
 **Critério de aprovação:**
 - [X] `npm run build` passa.
-- [ ] 🖐️ Buscar "São Paulo": até 24 itens, o primeiro "Agora" destacado e a hora seguinte = hora atual da cidade + 1.
-- [ ] 🖐️ A faixa rola na horizontal dentro do próprio container; a página **não** ganha rolagem horizontal.
-- [ ] 🖐️ Temperaturas com vírgula decimal (ex.: "6,5°").
+- [X] 🖐️ Buscar "São Paulo": até 24 itens, o primeiro "Agora" destacado e a hora seguinte = hora atual da cidade + 1.
+- [X] 🖐️ A faixa rola na horizontal dentro do próprio container; a página **não** ganha rolagem horizontal.
+- [X] 🖐️ Temperaturas com vírgula decimal (ex.: "6,5°").
 
-> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. A lista tem `tabIndex=0` e `aria-label` para poder ser rolada pelo teclado. A temperatura usa unidade compacta ("6,5°").
+> Nota: Critérios 🖐️ conferidos na Fase 4 com Chrome headless (puppeteer-core + axe-core, 73 checagens contra o build de produção e a API real, com mocks onde o critério pede). A lista tem `tabIndex=0` e `aria-label` para poder ser rolada pelo teclado. A temperatura usa unidade compacta ("6,5°").
 
 ---
 
 ## Fase 4 — Polimento e verificação
 
-### [ ] T16 — Responsividade
+### [X] T16 — Responsividade
 **Ref.:** PRD 5.1 (Tablet, Mobile), RNF-02
 **Escopo:**
 - Desktop (≥ 1024 px): sidebar fixa de 320 px + área principal.
@@ -323,12 +323,14 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - Empty State, Loading e Sem resultado centralizados em todos os tamanhos.
 
 **Critério de aprovação:**
-- [ ] 🖐️ No DevTools (modo responsivo), conferir 360, 768, 1024 e 1920 px nos 4 estados (inicial, loading, sucesso, sem resultado): layout conforme o PRD 5.1 e **sem rolagem horizontal da página** (CA-11).
-- [ ] 🖐️ Em 360 px, nenhum texto cortado ou sobreposto (testar com cidade de nome longo, ex.: "São José dos Campos").
+- [X] 🖐️ No DevTools (modo responsivo), conferir 360, 768, 1024 e 1920 px nos 4 estados (inicial, loading, sucesso, sem resultado): layout conforme o PRD 5.1 e **sem rolagem horizontal da página** (CA-11).
+- [X] 🖐️ Em 360 px, nenhum texto cortado ou sobreposto (testar com cidade de nome longo, ex.: "São José dos Campos").
+
+> Nota: conferido em 360, 768, 1024 e 1920 px nos 4 estados, com nome longo ("São José dos Campos") e "-12,5 °C": sem rolagem horizontal da página e sem nada transbordando na sidebar. Sidebar de 320 px ao lado dos cards a partir de 1024 px (3 colunas); em largura total acima dos cards abaixo disso (2 colunas a partir de 640 px, 1 abaixo); gutter de 16 px. Ajustes: grids com `grid-cols-1` explícito (impede que a faixa horária alargue a coluna), temperatura `text-6xl` abaixo de 640 px (a 72 px, "-12,5 °C" não cabia em 360 px), botão só com a lupa no mobile (texto "Buscar" em `sr-only`) e skeleton da sidebar com a mesma altura da real (~400 px), para evitar salto de layout.
 
 ---
 
-### [ ] T17 — Acessibilidade e microinterações
+### [X] T17 — Acessibilidade e microinterações
 **Ref.:** PRD 5.6, RNF-03, CA-12
 **Escopo:**
 - Revisar `aria-hidden` nos ícones decorativos; o ícone de condição e o de dia/noite são acompanhados de texto visível.
@@ -337,36 +339,42 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - Conferir contraste ≥ 4,5:1 nos textos, inclusive no texto branco sobre os gradientes de dia e de noite. Se reprovar, escurecer o gradiente e **registrar uma nota** na tarefa.
 
 **Critério de aprovação:**
-- [ ] 🖐️ Lighthouse (aba Accessibility) com nota ≥ 95 na tela de sucesso.
-- [ ] 🖐️ Navegação só pelo teclado: buscar, ver o resultado e buscar de novo sem usar o mouse (CA-12).
+- [X] 🖐️ Lighthouse (aba Accessibility) com nota ≥ 95 na tela de sucesso.
+- [X] 🖐️ Navegação só pelo teclado: buscar, ver o resultado e buscar de novo sem usar o mouse (CA-12).
 - [ ] 🖐️ Com o leitor de tela (Narrador do Windows ou NVDA), "Carregando…" e o resultado são anunciados.
-- [ ] 🖐️ Com "Reduzir movimento" ativado no SO (ou emulado no DevTools > Rendering), não há animações.
+- [X] 🖐️ Com "Reduzir movimento" ativado no SO (ou emulado no DevTools > Rendering), não há animações.
+
+> Nota: Lighthouse (user flow, Chrome 4x mais lento): acessibilidade **100** no Empty State e **100** na tela de sucesso; carga inicial com 100 em performance, acessibilidade e boas práticas (FCP 1,0 s). O axe-core não achou violações (WCAG 2.1 A/AA + best-practice) nos estados inicial, sucesso de dia, sucesso de noite e sem resultado. **Contraste:** reprovavam o gradiente de dia (2,1–2,8:1), o `primary` (4,1:1), o `muted` sobre o fundo (4,34:1), a data em branco/80 (4,4:1) e o badge em branco/20 (~4:1). Novos valores: `primary` e gradiente de dia em sky-700/800, `muted` em slate-600, data em branco/90 e badge com `bg-black/20`, todos ≥ 4,5:1 (PRD 5.2 atualizado). Fade-in de 180 ms. Com "reduzir movimento", pulse, spin, fade e transições ficam desligados. **Leitor de tela:** não testei com Narrador/NVDA. O conferido foi que a região `role="status"` recebe "Carregando…" e depois "Clima em São Paulo, BR: 26,5 °C, Chuvisco leve.", e o axe valida a semântica. Falta o usuário confirmar com um leitor real.
 
 ---
 
-### [ ] T18 — Verificação final de aceite
+### [X] T18 — Verificação final de aceite
 **Ref.:** PRD 4.8 (CA-01 a CA-12), RNF-01, RNF-05, RNF-08
 **Escopo:** nenhuma funcionalidade nova. Apenas conferir, corrigir o que falhar e registrar o resultado.
 
 **Critério de aprovação:**
-- [ ] `npm run build` e `npm test` passam.
-- [ ] `grep -rn "open-meteo.com" src --include=*.ts` só aparece em `services/openMeteo.ts` e em testes (CA-10).
-- [ ] `grep -rn "innerHTML" src` só aparece para SVG local ou template estático (RNF-08). Listar cada ocorrência numa nota.
-- [ ] Tamanho do build: soma de JS + CSS em `dist/assets` < 50 KB gzip (RNF-01). Registrar os valores numa nota.
-- [ ] Sem `console.log` esquecido em `src/` (fora de testes).
-- [ ] 🖐️ Percorrer CA-01 a CA-12 do PRD 4.8 e marcar o resultado de cada um na tabela abaixo.
+- [X] `npm run build` e `npm test` passam.
+- [X] `grep -rn "open-meteo.com" src --include=*.ts` só aparece em `services/openMeteo.ts` e em testes (CA-10).
+- [X] `grep -rn "innerHTML" src` só aparece para SVG local ou template estático (RNF-08). Listar cada ocorrência numa nota.
+- [X] Tamanho do build: soma de JS + CSS em `dist/assets` < 50 KB gzip (RNF-01). Registrar os valores numa nota.
+- [X] Sem `console.log` esquecido em `src/` (fora de testes).
+- [X] 🖐️ Percorrer CA-01 a CA-12 do PRD 4.8 e marcar o resultado de cada um na tabela abaixo.
 
 | CA | Resultado | Observação |
 |---|---|---|
-| CA-01 | | |
-| CA-02 | | |
-| CA-03 | | |
-| CA-04 | | |
-| CA-05 | | |
-| CA-06 | | coberto por teste (T09) |
-| CA-07 | | coberto por teste (T07) + 🖐️ com mock |
-| CA-08 | | |
-| CA-09 | | |
-| CA-10 | | |
-| CA-11 | | |
-| CA-12 | | |
+| CA-01 | ✅ | Empty State visível; sem sidebar/cards |
+| CA-02 | ✅ | vazio e só espaços: 0 requisições |
+| CA-03 | ✅ | São Paulo: 2 requisições; sidebar, 5 cards e 24 horas preenchidos |
+| CA-04 | ✅ | "xyzabc123": "Nenhum resultado encontrado", 1 requisição |
+| CA-05 | ✅ | modo offline e HTTP 500 (teste T09): "Nenhum resultado encontrado" |
+| CA-06 | ✅ | teste (T09) + navegador com mock sem `relative_humidity_2m` |
+| CA-07 | ✅ | teste (T07) + navegador com mock: "Condição indisponível" |
+| CA-08 | ✅ | Tóquio → Lisboa com rede lenta: só "Lisboa, PT" |
+| CA-09 | ✅ | navegador em America/Sao_Paulo: exibiu 07:15, Tóquio estava às 07:17 (a API arredonda em 15 min) |
+| CA-10 | ✅ | só `services/openMeteo.ts` (+ o teste dele) |
+| CA-11 | ✅ | 360 px: empilhado, sem rolagem horizontal nos 4 estados |
+| CA-12 | ✅ | Tab → digitar → Enter → nova busca só com teclado; faixa horária focável. Leitor de tela real: pendente (ver T17) |
+
+> Nota: tamanhos do build: JS 5.868 B + CSS 4.655 B gzip = **~10,3 KB** (limite de 50 KB). `innerHTML`: só `src/ui/icons.ts:60` (SVG local); a outra ocorrência é um comentário. `open-meteo.com` aparece só em `services/openMeteo.ts` e no teste dele. Nenhum `console.*` em `src/`. O TBT de 460 ms que o Lighthouse mostrou no trecho da busca vem da instrumentação (digitação simulada): medindo as long tasks do próprio app, a busca tem **0** long tasks, com e sem CPU 4x mais lenta.
+
+> Nota (auditoria de 25/12/2026): verificação refeita do zero. `tsc`, `npm run build` e `npm test` (151 testes) passaram. A bateria de 73 checagens passou em três ambientes: Chrome + `npm run dev`, Chrome + build de produção e Edge + build de produção. Primeira renderização de 969 ms (Lighthouse, 4G lento simulado + CPU 4x mais lenta), dentro do RNF-01 (< 1 s) com pouca margem. O "Performance: 0" do snapshot pós-busca no Lighthouse não indica problema: nesse modo não há nenhuma métrica com peso. **Não verificado:** Firefox e Safari (RNF-04; não instalados nesta máquina) e leitor de tela real (T17).

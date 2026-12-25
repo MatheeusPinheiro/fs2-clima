@@ -3,19 +3,40 @@
 /* A documentação cita classes do Tailwind; não deixar que entrem no CSS gerado. */
 @source not "../.docs";
 
-/* Tokens de design — PRD 5.2. `static` garante que todas as variáveis sejam emitidas. */
+/*
+ * Tokens de design — PRD 5.2. `static` garante que todas as variáveis sejam emitidas.
+ * T17: muted, primary e o gradiente de dia foram escurecidos para contraste ≥ 4,5:1 (WCAG AA):
+ *   muted   #64748b → #475569 (6,9:1 sobre bg)
+ *   primary #0284c7 → #0369a1 (5,9:1 com texto branco)
+ *   day     #38bdf8/#0ea5e9 → #0369a1/#075985 (5,9:1 e 7,6:1 com texto branco)
+ */
 @theme static {
   --color-bg: #f1f5f9;
   --color-surface: #ffffff;
   --color-text: #0f172a;
-  --color-muted: #64748b;
-  --color-primary: #0284c7;
-  --color-day-from: #38bdf8;
-  --color-day-to: #0ea5e9;
+  --color-muted: #475569;
+  --color-primary: #0369a1;
+  --color-primary-hover: #075985;
+  --color-day-from: #0369a1;
+  --color-day-to: #075985;
   --color-night-from: #1e293b;
   --color-night-to: #312e81;
   --radius-card: 1rem;
   --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Microinteração — PRD 5.6: fade-in curto ao exibir resultado. */
+  --animate-fade-in: fade-in 180ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @layer base {

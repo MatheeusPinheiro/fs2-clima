@@ -31,7 +31,11 @@ app.replaceChildren(
   ),
 )
 
-function show(node: HTMLElement, announcement: string): void {
+/** Fade-in curto ao exibir resultado (PRD 5.6), desligado com "reduzir movimento". */
+const FADE_IN = ['animate-fade-in', 'motion-reduce:animate-none']
+
+function show(node: HTMLElement, announcement: string, { fade = false } = {}): void {
+  if (fade) node.classList.add(...FADE_IN)
   content.replaceChildren(node)
   status.textContent = announcement
 }
@@ -46,7 +50,7 @@ function renderSuccess(data: CityWeather): HTMLElement {
   )
   return el(
     'div',
-    'grid items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]',
+    'grid grid-cols-1 items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]',
     createSidebar(data),
     mainArea,
   )
@@ -79,9 +83,9 @@ async function handleSearch(term: string): Promise<void> {
 
   searchBar.setLoading(false)
   if (result) {
-    show(renderSuccess(result), describeResult(result))
+    show(renderSuccess(result), describeResult(result), { fade: true })
   } else {
-    show(renderNoResults(), 'Nenhum resultado encontrado.')
+    show(renderNoResults(), 'Nenhum resultado encontrado.', { fade: true })
   }
 }
 

@@ -43,15 +43,19 @@ export function createSearchBar(): SearchBar {
   )
   spinner.setAttribute('aria-hidden', 'true')
 
+  // No mobile (< 640 px) o botão mostra só a lupa; o texto "Buscar" continua
+  // disponível para leitores de tela via sr-only (PRD 5.1 — Mobile).
+  const buttonIcon = createIcon('search', 'size-5 sm:hidden')
   const button = el(
     'button',
     [
-      'inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 font-semibold text-white shadow-sm',
-      'transition-colors hover:bg-sky-700 motion-reduce:transition-none',
+      'inline-flex h-12 min-w-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-3 font-semibold text-white shadow-sm sm:px-5',
+      'transition-colors hover:bg-primary-hover motion-reduce:transition-none',
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
     ].join(' '),
     spinner,
-    el('span', '', 'Buscar'),
+    buttonIcon,
+    el('span', 'sr-only sm:not-sr-only', 'Buscar'),
   )
   button.type = 'submit'
 
@@ -75,6 +79,7 @@ export function createSearchBar(): SearchBar {
     },
     setLoading(loading) {
       spinner.classList.toggle('hidden', !loading)
+      buttonIcon.classList.toggle('hidden', loading) // no mobile, o spinner ocupa o lugar da lupa
       button.setAttribute('aria-busy', String(loading))
     },
   }

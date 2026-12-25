@@ -57,6 +57,6 @@ export function createIcon(key: AnyIconKey, className = 'size-6'): HTMLElement {
   const span = document.createElement('span')
   span.className = `icon inline-block shrink-0 ${className}`
   span.setAttribute('aria-hidden', 'true')
-  span.innerHTML = ICONS[key]
+  span.innerHTML = ICONS[key].trim() // sem a quebra de linha final do arquivo, que poluiria o textContent
   return span
 }

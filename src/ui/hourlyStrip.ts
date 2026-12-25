@@ -34,7 +34,7 @@ export function createHourlyStrip({ current, hourly }: WeatherData): HTMLElement
     )
   })
 
-  const list = el('ol', 'flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2', ...items)
+  const list = el('ol', 'flex snap-x snap-mandatory gap-2 overflow-x-auto rounded-xl pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary', ...items)
   list.setAttribute('aria-label', `Temperatura nas próximas ${points.length} horas`)
   list.tabIndex = 0 // permite rolar pelo teclado
 

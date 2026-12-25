@@ -17,7 +17,7 @@ export function createSidebar({ location, weather }: CityWeather): HTMLElement {
 
   const dayNightBadge = el(
     'span',
-    'inline-flex items-center gap-1.5 self-start rounded-full bg-white/20 px-3 py-1 text-sm font-medium',
+    'inline-flex items-center gap-1.5 self-start rounded-full bg-black/20 px-3 py-1 text-sm font-medium',
     createIcon(current.isDay ? 'sun' : 'moon', 'size-4'),
     current.isDay ? 'Dia' : 'Noite',
   )
@@ -31,11 +31,11 @@ export function createSidebar({ location, weather }: CityWeather): HTMLElement {
 
   const temperature = el(
     'p',
-    'text-7xl font-light leading-none tracking-tight',
+    'text-6xl font-light leading-none tracking-tight whitespace-nowrap sm:text-7xl',
     formatValue(current.temperature, units.temperature),
   )
 
-  const time = el('time', 'block text-sm text-white/80', `${formatDate(current.time)} · ${formatTime(current.time)}`)
+  const time = el('time', 'block text-sm text-white/90', `${formatDate(current.time)} · ${formatTime(current.time)}`)
   time.dateTime = current.time
 
   const place = el(

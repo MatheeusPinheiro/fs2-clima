@@ -41,8 +41,8 @@ export function renderLoading(): HTMLElement {
   )
   const wrapper = el(
     'div',
-    'grid items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]',
-    skeleton('h-80 lg:h-[26rem]'),
+    'grid grid-cols-1 items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]',
+    skeleton('h-[25rem]'), // mesma altura aproximada da sidebar real (~400 px)
     el('div', 'flex min-w-0 flex-col gap-6', cards, skeleton('h-28')),
   )
   wrapper.setAttribute('aria-hidden', 'true')

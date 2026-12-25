@@ -446,12 +446,15 @@ No **Empty State** e no **Sem resultado**, a sidebar e os cards não são render
 | `--color-bg` | `#F1F5F9` (slate-100) | fundo da página |
 | `--color-surface` | `#FFFFFF` | cards |
 | `--color-text` | `#0F172A` (slate-900) | texto principal |
-| `--color-muted` | `#64748B` (slate-500) | rótulos e textos secundários |
-| `--color-primary` | `#0284C7` (sky-600) | botão, foco, destaque "Agora" |
-| `--color-day-from` / `--color-day-to` | `#38BDF8` → `#0EA5E9` | gradiente da sidebar de dia |
+| `--color-muted` | `#475569` (slate-600) | rótulos e textos secundários |
+| `--color-primary` | `#0369A1` (sky-700) | botão, foco, destaque "Agora" |
+| `--color-primary-hover` | `#075985` (sky-800) | hover do botão |
+| `--color-day-from` / `--color-day-to` | `#0369A1` → `#075985` | gradiente da sidebar de dia |
 | `--color-night-from` / `--color-night-to` | `#1E293B` → `#312E81` | gradiente da sidebar à noite |
 | `--radius-card` | `1rem` | cantos dos cards |
 | `--font-sans` | `"Inter", system-ui, sans-serif` | tipografia |
+
+> Valores revisados na T17 para contraste WCAG AA (≥ 4,5:1). Os originais (`muted` #64748B, `primary` #0284C7 e gradiente de dia #38BDF8 → #0EA5E9) davam de 2,1:1 a 4,3:1 com o texto.
 
 Dark mode do sistema (`prefers-color-scheme: dark`) é **desejável, mas não obrigatório** na v1. Se for implementado, inverter `bg/surface/text` mantendo os gradientes da sidebar.
 
@@ -459,9 +462,9 @@ Dark mode do sistema (`prefers-color-scheme: dark`) é **desejável, mas não ob
 
 | Elemento | Estilo |
 |---|---|
-| Temperatura da sidebar | `text-7xl font-light`, a informação mais forte da tela |
+| Temperatura da sidebar | `text-7xl font-light` (`text-6xl` abaixo de 640 px), a informação mais forte da tela |
 | Cidade, país | `text-xl font-semibold` |
-| Data/hora | `text-sm text-muted` (na sidebar, branco com 80% de opacidade) |
+| Data/hora | `text-sm text-muted` (na sidebar, branco com 90% de opacidade) |
 | Valor dos cards | `text-2xl font-semibold` |
 | Rótulo dos cards | `text-xs uppercase tracking-wide text-muted` + ícone 20 px |
 | Faixa horária | hora `text-xs`, temperatura `text-base font-medium` |
