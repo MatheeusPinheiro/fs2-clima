@@ -151,7 +151,7 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 
 ## Fase 2 — Serviço OpenMeteo
 
-### [ ] T08 — `geocodeCity` e `getWeather`
+### [X] T08 — `geocodeCity` e `getWeather`
 **Ref.:** PRD 4.3 (regras do módulo e endpoints), RN-02, RN-03, RNF-05, RNF-07
 **Escopo:**
 - `src/services/openMeteo.ts` com as duas funções.
@@ -163,18 +163,20 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - `openMeteo.test.ts` com `fetch` mockado (`vi.stubGlobal('fetch', …)`).
 
 **Critério de aprovação:**
-- [ ] Teste: `geocodeCity(" São Paulo ")` chama `fetch` com `name=S%C3%A3o+Paulo` ou `name=S%C3%A3o%20Paulo`, além de `count=1`, `language=pt` e `format=json`.
-- [ ] Teste: a URL de `getWeather` contém `hourly=temperature_2m`, todos os 9 campos de `current` do PRD 4.3 e o `timezone` codificado.
-- [ ] Teste: `geocodeCity("")`, `geocodeCity("   ")`, `getWeather(NaN, 0, "UTC")` e `getWeather(0, 0, "")` retornam `null` e `fetch` **não** é chamado.
-- [ ] Teste: `fetch` rejeitado, resposta 500 e JSON inválido retornam `null` (sem exceção).
-- [ ] Teste: com um `signal` já abortado, a função retorna `null`.
-- [ ] Teste: com fixtures válidos, as funções retornam os objetos de domínio.
-- [ ] `grep -rn "open-meteo.com" src --include=*.ts | grep -v "services/openMeteo"` não retorna nada (fora testes/fixtures).
-- [ ] `npm test` passa.
+- [X] Teste: `geocodeCity(" São Paulo ")` chama `fetch` com `name=S%C3%A3o+Paulo` ou `name=S%C3%A3o%20Paulo`, além de `count=1`, `language=pt` e `format=json`.
+- [X] Teste: a URL de `getWeather` contém `hourly=temperature_2m`, todos os 9 campos de `current` do PRD 4.3 e o `timezone` codificado.
+- [X] Teste: `geocodeCity("")`, `geocodeCity("   ")`, `getWeather(NaN, 0, "UTC")` e `getWeather(0, 0, "")` retornam `null` e `fetch` **não** é chamado.
+- [X] Teste: `fetch` rejeitado, resposta 500 e JSON inválido retornam `null` (sem exceção).
+- [X] Teste: com um `signal` já abortado, a função retorna `null`.
+- [X] Teste: com fixtures válidos, as funções retornam os objetos de domínio.
+- [X] `grep -rn "open-meteo.com" src --include=*.ts | grep -v "services/openMeteo"` não retorna nada (fora testes/fixtures).
+- [X] `npm test` passa.
+
+> Nota: o timeout é testado com `AbortSignal.timeout` simulado (confere a chamada com 10.000 ms e o retorno `null`). Também há teste de que o abort do chamador chega ao `fetch` via `AbortSignal.any`.
 
 ---
 
-### [ ] T09 — `searchCityWeather` (orquestração)
+### [X] T09 — `searchCityWeather` (orquestração)
 **Ref.:** PRD 2.2, 4.3, RN-06
 **Escopo:**
 - Implementar `searchCityWeather(name, signal?)`: chama `geocodeCity` e, se der certo, `getWeather` com os dados retornados; devolve `CityWeather | null`.
@@ -182,12 +184,14 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - Testes no `openMeteo.test.ts`.
 
 **Critério de aprovação:**
-- [ ] Teste: as duas respostas válidas → `CityWeather` com `location` e `weather` preenchidos.
-- [ ] Teste: geocodificação sem resultado → `null`, e o endpoint de clima **não** é chamado.
-- [ ] Teste: geocodificação ok + clima com erro → `null` (CA-05).
-- [ ] Teste: clima sem `relative_humidity_2m` → `null` (CA-06).
-- [ ] Teste: abortar o `signal` entre a 1ª e a 2ª chamada → `null`.
-- [ ] `npm test` passa.
+- [X] Teste: as duas respostas válidas → `CityWeather` com `location` e `weather` preenchidos.
+- [X] Teste: geocodificação sem resultado → `null`, e o endpoint de clima **não** é chamado.
+- [X] Teste: geocodificação ok + clima com erro → `null` (CA-05).
+- [X] Teste: clima sem `relative_humidity_2m` → `null` (CA-06).
+- [X] Teste: abortar o `signal` entre a 1ª e a 2ª chamada → `null`.
+- [X] `npm test` passa.
+
+> Nota: além dos critérios, há testes de que o clima usa latitude, longitude e timezone vindos da geocodificação, de abort durante a 2ª chamada e de nome vazio sem nenhuma requisição.
 
 ---
 
