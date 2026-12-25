@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* A documentação cita classes do Tailwind; não deixar que entrem no CSS gerado. */
+@source not "../.docs";
+
+/* Tokens de design — PRD 5.2. `static` garante que todas as variáveis sejam emitidas. */
+@theme static {
+  --color-bg: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-muted: #64748b;
+  --color-primary: #0284c7;
+  --color-day-from: #38bdf8;
+  --color-day-to: #0ea5e9;
+  --color-night-from: #1e293b;
+  --color-night-to: #312e81;
+  --radius-card: 1rem;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+  }
+}
