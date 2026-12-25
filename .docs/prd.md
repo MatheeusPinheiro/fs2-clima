@@ -64,7 +64,7 @@ Uma aplicação web de página única (SPA) em que o usuário digita o nome de u
 | Estado | Quando ocorre | O que exibe |
 |---|---|---|
 | **Inicial (Empty State)** | Primeiro acesso, antes de qualquer busca | Ilustração/ícone, título "Pesquise uma cidade" e texto de apoio ("Digite o nome de uma cidade para ver o clima agora.") |
-| **Loading** | Entre o envio da busca e o fim da segunda requisição | Skeleton da sidebar e dos cards; campo e botão desabilitados; botão com spinner |
+| **Loading** | Entre o envio da busca e o fim da segunda requisição | Skeleton da sidebar e dos cards; botão com spinner e `aria-busy`. Campo e botão continuam habilitados: uma nova busca cancela a anterior (RN-06) |
 | **Sucesso** | As duas requisições retornaram dados válidos | Sidebar, cards de detalhes e faixa horária |
 | **Sem resultado** | Cidade não encontrada, clima não encontrado, erro de rede/HTTP ou dados obrigatórios ausentes | Ícone, título "Nenhum resultado encontrado" e texto "Verifique o nome da cidade e tente novamente." |
 
@@ -471,7 +471,7 @@ Dark mode do sistema (`prefers-color-scheme: dark`) é **desejável, mas não ob
 **Busca**
 - Input com ícone de lupa à esquerda, placeholder "Buscar cidade…", `<label>` visualmente oculto ("Nome da cidade").
 - Largura máx. 560 px, centralizado; botão "Buscar" ao lado (no mobile pode virar só ícone).
-- Em loading: input e botão desabilitados e spinner no botão.
+- Em loading: spinner no botão e `aria-busy="true"`. Input e botão **continuam habilitados**, para permitir uma nova busca que cancela a anterior (RN-06, CA-08).
 - Mantém o texto digitado após a busca.
 
 **Sidebar / card de destaque**
@@ -514,3 +514,4 @@ Dark mode do sistema (`prefers-color-scheme: dark`) é **desejável, mas não ob
 | 5 | `weather_code` não está na lista de obrigatórios do brain-dump, mas aparece na sidebar | Tratado como **opcional** com reserva "Condição indisponível" | ✅ Decidido |
 | 6 | Erro de rede/timeout | Mesmo comportamento de "Sem resultado" (sem tela de erro técnico) | ✅ Decidido |
 | 7 | Testes automatizados | Vitest para a lógica (`openMeteo.ts`, `validate.ts`, `format.ts`, `weatherCodes.ts`), com `fetch` mockado; a UI é verificada no navegador | ✅ Decidido |
+| 8 | Controles durante o loading (conflito entre PRD 2.3 e RN-06) | Campo e botão continuam habilitados; nova busca cancela a anterior | ✅ Decidido |

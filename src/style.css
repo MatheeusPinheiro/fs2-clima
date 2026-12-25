@@ -23,3 +23,12 @@
     @apply bg-bg text-text font-sans antialiased;
   }
 }
+
+@layer components {
+  /* Ícones SVG ocupam todo o span criado por createIcon(); o tamanho vem da classe do span. */
+  .icon > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

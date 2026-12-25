@@ -199,7 +199,7 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 
 > A partir daqui, a verificação é principalmente visual (🖐️). Os componentes de `src/ui/` devem expor funções que **retornam `HTMLElement`** (ou recebem um container), sem acessar a API diretamente.
 
-### [ ] T10 — Ícones SVG
+### [X] T10 — Ícones SVG
 **Ref.:** PRD 5.5, 4.6
 **Escopo:**
 - Criar em `src/assets/icons/` os 17 SVGs do conjunto mínimo do PRD 5.5 (`viewBox="0 0 24 24"`, `stroke="currentColor"`, `fill="none"`, traço 1.5–2).
@@ -207,31 +207,35 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - Remover o `.gitkeep` de `assets/icons`.
 
 **Critério de aprovação:**
-- [ ] Os 17 arquivos existem; todos têm `viewBox="0 0 24 24"` e usam `currentColor` (`grep -L currentColor src/assets/icons/*.svg` não retorna nada).
-- [ ] Todo `IconKey` da T05 tem um SVG correspondente (o TypeScript acusa erro se faltar algum, via tipagem do registro).
-- [ ] `npm run build` passa.
+- [X] Os 17 arquivos existem; todos têm `viewBox="0 0 24 24"` e usam `currentColor` (`grep -L currentColor src/assets/icons/*.svg` não retorna nada).
+- [X] Todo `IconKey` da T05 tem um SVG correspondente (o TypeScript acusa erro se faltar algum, via tipagem do registro).
+- [X] `npm run build` passa.
 - [ ] 🖐️ Renderizar temporariamente todos os ícones numa grade: todos aparecem, legíveis e mudando de cor com `text-*`. Remover a grade depois.
+
+> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. Ícones desenhados no próprio projeto (traço 1,75). O registro `Record<AnyIconKey, string>` foi testado removendo um ícone, e o `tsc` acusa TS2741. O CSS `.icon > svg` faz o SVG ocupar o span, e o tamanho vem da classe.
 
 ---
 
-### [ ] T11 — Layout base, barra de busca e Empty State
+### [X] T11 — Layout base, barra de busca e Empty State
 **Ref.:** PRD 5.1, 5.4 (Busca, Estados), 2.3 (Inicial), RF-01, RF-02, RN-01, RNF-03
 **Escopo:**
 - `main.ts` monta o esqueleto: `<header>` com a busca centralizada e `<main>` com um container de conteúdo que tem `aria-live="polite"`.
-- `src/ui/searchBar.ts`: `<form>` com `<label>` visualmente oculto ("Nome da cidade"), input com ícone de lupa, placeholder "Buscar cidade…" e botão "Buscar". Expõe `onSubmit(callback)` e `setLoading(boolean)` (desabilita os controles e mostra spinner no botão).
+- `src/ui/searchBar.ts`: `<form>` com `<label>` visualmente oculto ("Nome da cidade"), input com ícone de lupa, placeholder "Buscar cidade…" e botão "Buscar". Expõe `onSubmit(callback)` e `setLoading(boolean)` (mostra spinner e `aria-busy` no botão, sem desabilitar os controles — decisão 8 do PRD).
 - `src/ui/states.ts`: `renderEmptyState()` com os textos do PRD 2.3.
 - Por enquanto, o submit só faz `console.log` do termo com `trim` e ignora termos vazios.
 
 **Critério de aprovação:**
-- [ ] `npm run build` passa.
+- [X] `npm run build` passa.
 - [ ] 🖐️ Ao abrir a página: busca centralizada no topo (máx. 560 px) + Empty State com "Pesquise uma cidade" (CA-01).
 - [ ] 🖐️ Enter e clique no botão disparam o submit; termo vazio ou só com espaços **não** gera log (CA-02).
 - [ ] 🖐️ Tab alcança o input e o botão, ambos com foco visível.
-- [ ] O `<label>` existe e está associado ao input (`for`/`id`).
+- [X] O `<label>` existe e está associado ao input (`for`/`id`).
+
+> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. Os anúncios vão para um `<p role="status" aria-live="polite" class="sr-only">` separado, e não para o container de conteúdo. Assim o leitor de tela lê uma frase curta em vez de todos os cards. Conforme a decisão 8 do PRD, `setLoading` não desabilita os controles. Também há um `<h1 class="sr-only">Clima</h1>` para a hierarquia de títulos.
 
 ---
 
-### [ ] T12 — Fluxo de busca com Loading e Sem resultado
+### [X] T12 — Fluxo de busca com Loading e Sem resultado
 **Ref.:** PRD 2.2, 2.3, 4.5, 5.4 (Estados), RF-05, RF-06, RF-10, RN-06
 **Escopo:**
 - `states.ts`: `renderLoading()` (skeleton no formato da sidebar + cards, com `animate-pulse`) e `renderNoResults()` (textos do PRD 2.3).
@@ -240,16 +244,18 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - Anunciar "Carregando…" e o resultado na região `aria-live`.
 
 **Critério de aprovação:**
-- [ ] `npm run build` e `npm test` passam.
+- [X] `npm run build` e `npm test` passam.
 - [ ] 🖐️ Buscar "São Paulo": aparece o skeleton e depois "São Paulo, BR". Na aba Network, exatamente 2 requisições (geocoding + forecast).
 - [ ] 🖐️ Buscar "xyzabc123": skeleton e depois "Nenhum resultado encontrado" (CA-04); só 1 requisição.
-- [ ] 🖐️ Durante o loading, input e botão ficam desabilitados e o botão mostra o spinner; ao terminar, voltam a funcionar e o texto digitado é mantido.
+- [ ] 🖐️ Durante o loading, o botão mostra o spinner (`aria-busy="true"`) e input e botão continuam habilitados (decisão 8 do PRD); ao terminar, o spinner some e o texto digitado é mantido.
 - [ ] 🖐️ Com a rede em "Offline" no DevTools: "Nenhum resultado encontrado".
 - [ ] 🖐️ Buscar "Tóquio" e, logo em seguida, "Lisboa" (rede "Slow 4G" ajuda): só "Lisboa, PT" aparece no fim (CA-08).
 
+> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. Substituto automático: um teste temporário contra a API real (já apagado), usando o mesmo `searchCityWeather` da tela, confirmou: "São Paulo" → BR com 2 requisições; "xyzabc123" → `null` com 1 requisição; "Tóquio" cancelada por "Lisboa" → só PT; "Tóquio" → `Asia/Tokyo`.
+
 ---
 
-### [ ] T13 — Sidebar (card de destaque)
+### [X] T13 — Sidebar (card de destaque)
 **Ref.:** PRD 2.5 (Sidebar), 5.1, 5.3, 5.4 (Sidebar), RF-07, RF-11, RN-07, RN-08, RN-09
 **Escopo:**
 - `src/ui/sidebar.ts`: `createSidebar(data: CityWeather): HTMLElement` com temperatura, "Cidade, PAÍS", data + hora (via `format.ts`), badge Dia/Noite com ícone, e ícone grande + label da condição (via `getWeatherInfo`).
@@ -258,16 +264,18 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - Montar o layout de sucesso em `main.ts`: sidebar à esquerda (320 px) + área principal à direita, ainda vazia. Substitui o sucesso provisório da T12.
 
 **Critério de aprovação:**
-- [ ] `npm run build` passa.
-- [ ] `grep -n "innerHTML" src/ui/sidebar.ts` só aparece para SVG local, ou não aparece.
+- [X] `npm run build` passa.
+- [X] `grep -n "innerHTML" src/ui/sidebar.ts` só aparece para SVG local, ou não aparece.
 - [ ] 🖐️ Buscar "São Paulo": temperatura com vírgula decimal e unidade (ex.: "24,3 °C"), "São Paulo, BR", data no formato "dia-da-semana, DD/MM/AAAA", hora HH:MM, badge Dia/Noite e condição em PT-BR com ícone (CA-03, parte da sidebar).
 - [ ] 🖐️ Buscar uma cidade onde agora é noite e outra onde é dia (ex.: "Tóquio" e "São Paulo", conforme o horário): os gradientes e os ícones mudam (sol ↔ lua).
 - [ ] 🖐️ Buscar "Tóquio": a hora exibida é a de Tóquio, não a do computador (CA-09).
 - [ ] 🖐️ A hierarquia tipográfica segue o PRD 5.3 (temperatura `text-7xl font-light` como maior elemento).
 
+> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. Data e hora aparecem como "sexta-feira, 25/12/2026 · 18:45". O anúncio do leitor de tela inclui a temperatura e a condição. **Atenção para a T17:** texto branco sobre `--color-day-from` (#38BDF8) tem contraste de ~2,1:1, abaixo do AA.
+
 ---
 
-### [ ] T14 — Cards de detalhes
+### [X] T14 — Cards de detalhes
 **Ref.:** PRD 2.5 (Cards), 4.4 (opcionais), 5.3, 5.4 (Cards), RF-08, RN-07
 **Escopo:**
 - `src/ui/detailsCards.ts`: `createDetailsCards(weather: WeatherData): HTMLElement` com os cards Sensação térmica, Umidade, Vento (velocidade + `"{graus}° {cardinal}"` + seta girada) e Probabilidade de precipitação. O card de Precipitação só aparece se `precipitation` existir.
@@ -276,14 +284,16 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - Inserir na área principal do layout de sucesso.
 
 **Critério de aprovação:**
-- [ ] `npm run build` passa.
+- [X] `npm run build` passa.
 - [ ] 🖐️ Buscar "São Paulo": 5 cards visíveis, cada um com ícone, rótulo em caixa alta e valor com unidade da API (CA-03, parte dos cards).
 - [ ] 🖐️ O card de vento mostra, por exemplo, "165° SSE", e a seta aparece girada (conferir no DevTools que `rotate(345deg)` foi aplicado para 165°).
 - [ ] 🖐️ Mockando temporariamente uma resposta sem `precipitation` (ex.: comentando o campo no parse), o card some e o layout não quebra. Desfazer o mock depois.
 
+> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. O rótulo ficou "Probabilidade de chuva" (o PRD 2.5 diz "precipitação"; o desenho 5.1 usa "Prob. chuva"). A seta gira `(direção + 180) % 360` (165° → 345°), com comentário no código. **Atenção para a T17:** texto branco sobre `--color-primary` (#0284C7) tem ~4,1:1, abaixo de 4,5:1 para texto normal (afeta o botão "Buscar" e o item "Agora").
+
 ---
 
-### [ ] T15 — Faixa horária
+### [X] T15 — Faixa horária
 **Ref.:** PRD 2.5 (Faixa horária), 4.7 (`nextHours`), 5.3, 5.4 (Faixa horária), RF-09
 **Escopo:**
 - `src/ui/hourlyStrip.ts`: `createHourlyStrip(weather: WeatherData): HTMLElement | null` com título "Próximas 24 horas" e itens (hora + temperatura) a partir de `nextHours(hourly, current.time, 24)`.
@@ -293,10 +303,12 @@ As especificações (tipos, regras, textos, tokens, layout) ficam **no PRD**. Aq
 - Inserir abaixo dos cards.
 
 **Critério de aprovação:**
-- [ ] `npm run build` passa.
+- [X] `npm run build` passa.
 - [ ] 🖐️ Buscar "São Paulo": até 24 itens, o primeiro "Agora" destacado e a hora seguinte = hora atual da cidade + 1.
 - [ ] 🖐️ A faixa rola na horizontal dentro do próprio container; a página **não** ganha rolagem horizontal.
 - [ ] 🖐️ Temperaturas com vírgula decimal (ex.: "6,5°").
+
+> Nota: Os critérios 🖐️ não foram conferidos em navegador (as ferramentas de navegador não estavam habilitadas na sessão); falta o usuário validar com `npm run dev`. A lista tem `tabIndex=0` e `aria-label` para poder ser rolada pelo teclado. A temperatura usa unidade compacta ("6,5°").
 
 ---
 
